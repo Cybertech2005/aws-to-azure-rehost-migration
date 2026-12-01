@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and fill in your own values. terraform.tfvars is git-ignored.
+# Never commit real values, keys or passwords.
+
+yourname       = "yourname"                    # lowercase, no spaces
+my_ip          = "203.0.113.10/32"             # your public IP; RDP is limited to this
+admin_password = "CHANGE-ME-use-a-long-random-password"
+# aws_region, windows_ami and instance_type have defaults in variables.tf

@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16A34A"/></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+    <style>
+      .t{fill:#111827}
+      .m{fill:#4B5563}
+      .h{font-weight:700}
+      .card{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1.2}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1060" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="52" font-size="28" class="t h">Windows Server Migration: AWS EC2 → Azure with Azure Migrate</text>
+  <text x="40" y="82" font-size="15" class="m">Discover → Assess → Replicate → Test → Cut over → Tear down   |   Infrastructure built with Terraform (aws-side / azure-side)   |   Agent-based (physical server) migration</text>
+
+  <!-- ================= AWS ================= -->
+  <rect x="40" y="110" width="590" height="590" rx="10" fill="#FFF8EE" stroke="#FF9900" stroke-width="2.5"/>
+  <rect x="40" y="110" width="590" height="38" rx="10" fill="#FF9900"/>
+  <rect x="40" y="135" width="590" height="13" fill="#FF9900"/>
+  <text x="58" y="136" font-size="17" fill="#FFFFFF" class="h">AWS · Source (us-east-1)</text>
+
+  <!-- VPC -->
+  <rect x="62" y="165" width="546" height="412" rx="8" fill="#FFFFFF" fill-opacity="0.6" stroke="#8C4FFF" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="78" y="188" font-size="14" fill="#6D28D9" class="h">VPC  vpc-migrate-jaden  ·  10.0.0.0/16</text>
+
+  <!-- Subnet -->
+  <rect x="82" y="200" width="506" height="362" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="98" y="553" font-size="13" fill="#15803D" class="h">Public subnet  snet-migrate-jaden  ·  10.0.1.0/24</text>
+
+  <!-- Source EC2 -->
+  <rect x="100" y="240" width="215" height="160" rx="8" class="card" stroke="#FF9900" stroke-width="2"/>
+  <text x="114" y="264" font-size="12" fill="#C2410C" class="h">SOURCE SERVER</text>
+  <text x="114" y="287" font-size="16" class="t h">EC2AMAZ-USFV5SN</text>
+  <text x="114" y="309" font-size="13" class="m">Windows Server 2022</text>
+  <text x="114" y="328" font-size="13" class="m">t3.medium  ·  10.0.1.164</text>
+  <rect x="114" y="343" width="186" height="42" rx="6" fill="#FEF3C7"/>
+  <text x="124" y="361" font-size="12" class="t h">Mobility service (agent)</text>
+  <text x="124" y="377" font-size="11" class="m">pushed by the appliance</text>
+
+  <!-- Replication appliance (AWS) -->
+  <rect x="360" y="240" width="210" height="160" rx="8" class="card" stroke="#16A34A" stroke-width="2"/>
+  <text x="374" y="264" font-size="12" fill="#15803D" class="h">REPLICATION APPLIANCE</text>
+  <text x="374" y="287" font-size="16" class="t h">repl-appliance-jaden</text>
+  <text x="374" y="309" font-size="13" class="m">c5.4xlarge  ·  10.0.1.130</text>
+  <text x="374" y="328" font-size="13" class="m">Modernized ASR appliance</text>
+  <rect x="374" y="343" width="182" height="42" rx="6" fill="#DCFCE7"/>
+  <text x="384" y="361" font-size="12" class="t h">Runs next to the source</text>
+  <text x="384" y="377" font-size="11" class="m">built by hand, not Terraform</text>
+
+  <!-- arrow source -> appliance -->
+  <line x1="315" y1="300" x2="356" y2="300" stroke="#16A34A" stroke-width="3" marker-end="url(#aGreen)"/>
+  <text x="318" y="292" font-size="12" fill="#15803D" class="h">②</text>
+
+  <!-- Security groups -->
+  <rect x="100" y="418" width="470" height="112" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="114" y="440" font-size="12" fill="#B91C1C" class="h">SECURITY GROUPS</text>
+  <text x="114" y="461" font-size="12" class="t"><tspan class="h">migrate-source-sg-jaden</tspan> (Terraform)</text>
+  <text x="124" y="479" font-size="11.5" class="m">RDP 3389 from admin IP only  ·  HTTPS 443</text>
+  <text x="124" y="496" font-size="11.5" class="m">WinRM 5985/5986 from discovery appliance  ·  all TCP from 10.0.1.130</text>
+  <text x="114" y="518" font-size="12" class="t"><tspan class="h">repl-appliance-jaden-sg</tspan> (manual)  ·  RDP from admin IP</text>
+
+  <!-- IGW + IAM -->
+  <rect x="82" y="590" width="240" height="90" rx="8" class="card"/>
+  <text x="96" y="614" font-size="12" fill="#6D28D9" class="h">INTERNET GATEWAY</text>
+  <text x="96" y="636" font-size="13" class="m">Route table rt-migrate-jaden</text>
+  <text x="96" y="656" font-size="13" class="m">0.0.0.0/0 → internet</text>
+
+  <rect x="345" y="590" width="263" height="90" rx="8" class="card"/>
+  <text x="359" y="614" font-size="12" fill="#B91C1C" class="h">IAM (Terraform)</text>
+  <text x="359" y="636" font-size="13" class="m">Role + instance profile</text>
+  <text x="359" y="656" font-size="13" class="m">Service user + key for Azure Migrate</text>
+
+  <!-- ================= Internet ================= -->
+  <ellipse cx="712" cy="345" rx="62" ry="40" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="712" y="341" font-size="14" text-anchor="middle" class="t h">Internet</text>
+  <text x="712" y="360" font-size="12" text-anchor="middle" class="m">HTTPS 443</text>
+
+  <!-- ================= Azure ================= -->
+  <rect x="795" y="110" width="765" height="590" rx="10" fill="#F2F8FD" stroke="#0078D4" stroke-width="2.5"/>
+  <rect x="795" y="110" width="765" height="38" rx="10" fill="#0078D4"/>
+  <rect x="795" y="135" width="765" height="13" fill="#0078D4"/>
+  <text x="813" y="136" font-size="17" fill="#FFFFFF" class="h">Azure · Target (East US)</text>
+
+  <!-- Migrate project -->
+  <rect x="1000" y="160" width="330" height="58" rx="8" class="card" stroke="#0078D4" stroke-width="1.8"/>
+  <text x="1014" y="183" font-size="14" class="t h">Azure Migrate project</text>
+  <text x="1014" y="204" font-size="12.5" class="m">migrate-project-jaden  ·  created in the portal</text>
+
+  <!-- rg source -->
+  <rect x="815" y="232" width="430" height="452" rx="8" fill="#FFFFFF" fill-opacity="0.7" stroke="#0078D4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="830" y="254" font-size="13" fill="#005A9E" class="h">rg-migrate-source-jaden  (Terraform)</text>
+
+  <!-- vnet -->
+  <rect x="830" y="266" width="215" height="232" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="842" y="285" font-size="11.5" fill="#1D4ED8" class="h">vnet-migrate-jaden  10.1.0.0/16</text>
+  <text x="842" y="301" font-size="11.5" fill="#1D4ED8">snet-migrate  10.1.1.0/24</text>
+
+  <rect x="842" y="312" width="191" height="86" rx="7" class="card" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="854" y="333" font-size="11.5" fill="#1D4ED8" class="h">DISCOVERY APPLIANCE</text>
+  <text x="854" y="353" font-size="14" class="t h">appl-jaden</text>
+  <text x="854" y="371" font-size="12" class="m">vm-mig-appl-jaden</text>
+  <text x="854" y="388" font-size="12" class="m">registered to the project</text>
+
+  <rect x="842" y="410" width="191" height="76" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="854" y="430" font-size="11.5" fill="#64748B" class="h">PROVISIONED, NOT USED</text>
+  <text x="854" y="449" font-size="13" fill="#64748B" class="h">vm-mig-repl-jaden</text>
+  <text x="854" y="467" font-size="11.5" fill="#64748B">Azure-side appliance (D8s_v4)</text>
+  <text x="854" y="481" font-size="11.5" fill="#64748B">used the AWS one instead</text>
+
+  <!-- storage / vault / law -->
+  <rect x="1060" y="266" width="170" height="70" rx="7" class="card" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="1072" y="287" font-size="11.5" fill="#15803D" class="h">REPLICATION STORAGE</text>
+  <text x="1072" y="307" font-size="14" class="t h">stmigratejaden</text>
+  <text x="1072" y="325" font-size="11.5" class="m">Standard LRS · StorageV2</text>
+
+  <rect x="1060" y="348" width="170" height="70" rx="7" class="card"/>
+  <text x="1072" y="369" font-size="11.5" fill="#005A9E" class="h">RECOVERY SERVICES</text>
+  <text x="1072" y="389" font-size="14" class="t h">rsv-migrate-jaden</text>
+  <text x="1072" y="407" font-size="11.5" class="m">+ vault created by Migrate</text>
+
+  <rect x="1060" y="430" width="170" height="56" rx="7" class="card"/>
+  <text x="1072" y="451" font-size="11.5" fill="#005A9E" class="h">LOG ANALYTICS</text>
+  <text x="1072" y="472" font-size="13" class="t h">law-migrate-jaden</text>
+
+  <!-- Migrate-created note -->
+  <rect x="830" y="518" width="400" height="156" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="844" y="540" font-size="12" fill="#B45309" class="h">ADDED BY AZURE MIGRATE (NOT IN TERRAFORM)</text>
+  <text x="844" y="562" font-size="12" class="m">Key vault, discovery sites, dependency map,</text>
+  <text x="844" y="580" font-size="12" class="m">extra storage accounts, a second vault</text>
+  <text x="844" y="604" font-size="12" class="t"><tspan class="h">Delete lock</tspan> on migrate…lsa storage account</text>
+  <text x="844" y="626" font-size="12" class="t">Teardown: <tspan font-family="DejaVu Sans Mono, monospace" font-size="11.5">az lock delete</tspan></text>
+  <text x="844" y="646" font-size="12" class="t">then <tspan font-family="DejaVu Sans Mono, monospace" font-size="11.5">az group delete</tspan> (Terraform</text>
+  <text x="844" y="664" font-size="12" class="t">refuses groups with resources it didn't create)</text>
+
+  <!-- rg target -->
+  <rect x="1262" y="232" width="282" height="452" rx="8" fill="#F1FAF1" stroke="#107C10" stroke-width="1.8"/>
+  <text x="1277" y="254" font-size="13" fill="#107C10" class="h">rg-migrate-target-jaden</text>
+
+  <rect x="1278" y="268" width="250" height="148" rx="8" class="card" stroke="#7C3AED" stroke-width="2.2"/>
+  <text x="1292" y="291" font-size="12" fill="#6D28D9" class="h">MIGRATED VM</text>
+  <text x="1292" y="314" font-size="16" class="t h">vm-migrated-jaden</text>
+  <text x="1292" y="337" font-size="12.5" class="m">Hostname  EC2AMAZ-USFV5SN  ✓</text>
+  <text x="1292" y="357" font-size="12.5" class="m">Windows Server 2022 Datacenter  ✓</text>
+  <text x="1292" y="377" font-size="12.5" class="m">Build 20348  ✓</text>
+  <text x="1292" y="401" font-size="11.5" fill="#6D28D9">Verified over RDP, same password</text>
+
+  <rect x="1278" y="428" width="250" height="62" rx="7" class="card" stroke="#DC2626" stroke-width="1.4"/>
+  <text x="1292" y="450" font-size="12" fill="#B91C1C" class="h">nsg-migrate-target-jaden</text>
+  <text x="1292" y="470" font-size="12" class="m">RDP 3389  ·  attached to NIC via CLI</text>
+  <text x="1292" y="484" font-size="10.5" fill="#B91C1C">open to Any (lab only)</text>
+
+  <rect x="1278" y="502" width="250" height="62" rx="7" class="card"/>
+  <text x="1292" y="524" font-size="12" fill="#005A9E" class="h">pip-migrated-vm</text>
+  <text x="1292" y="544" font-size="12" class="m">Standard public IP  ·  attached via CLI</text>
+  <text x="1292" y="558" font-size="10.5" class="m">config: nic-vm-migrated-jaden-00-ipConfig</text>
+
+  <rect x="1278" y="576" width="250" height="94" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="1292" y="597" font-size="11.5" fill="#64748B" class="h">TEST VM (REMOVED)</text>
+  <text x="1292" y="617" font-size="12.5" fill="#64748B" class="h">vm-migrated-jaden-test</text>
+  <text x="1292" y="637" font-size="11.5" fill="#64748B">Booted, hostname matched,</text>
+  <text x="1292" y="654" font-size="11.5" fill="#64748B">then "Clean up test migration"</text>
+
+  <!-- ================= Flows ================= -->
+  <!-- 1 discover: discovery appliance -> internet -> source -->
+  <path d="M775,352 L836,352" stroke="#2563EB" stroke-width="3" fill="none" marker-end="url(#aBlue)"/>
+  <path d="M208,240 L208,231 L600,231 L660,318" stroke="#2563EB" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <rect x="638" y="236" width="150" height="40" rx="5" fill="#FFFFFF" stroke="#2563EB"/>
+  <text x="647" y="253" font-size="12" fill="#1D4ED8" class="h">① Server details</text>
+  <text x="647" y="269" font-size="11.5" fill="#1D4ED8">sent to Azure (WinRM)</text>
+
+  <!-- 3 replicate: appliance -> internet -> storage -->
+  <path d="M570,322 L652,350" stroke="#16A34A" stroke-width="3" fill="none"/>
+  <path d="M768,368 L806,505 L1052,505 L1052,300 L1056,300" stroke="#16A34A" stroke-width="3" fill="none" stroke-linejoin="round" marker-end="url(#aGreen)"/>
+  <rect x="525" y="395" width="0" height="0"/>
+  <rect x="622" y="398" width="150" height="40" rx="5" fill="#FFFFFF" stroke="#16A34A"/>
+  <text x="630" y="415" font-size="12" fill="#15803D" class="h">③ Upload disk changes</text>
+  <text x="630" y="431" font-size="11.5" fill="#15803D">HTTPS 443 to Azure</text>
+
+  <!-- registers: discovery appliance -> project -->
+
+  <!-- 4 test then cutover: storage -> migrated VM -->
+  <path d="M1230,300 L1274,300" stroke="#7C3AED" stroke-width="3" fill="none" marker-end="url(#aPurple)"/>
+  <text x="1233" y="292" font-size="12" fill="#6D28D9" class="h">④</text>
+
+  <!-- ================= Workflow strip ================= -->
+  <text x="40" y="738" font-size="16" class="t h">What happened, step by step</text>
+  <g font-size="12">
+    <rect x="40" y="750" width="245" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="54" y="774" font-size="14" fill="#1D4ED8" class="h">1 · Discover</text>
+    <text x="54" y="796" class="m">Azure discovery appliance</text>
+    <text x="54" y="813" class="m">found EC2AMAZ-USFV5SN</text>
+    <text x="54" y="830" class="m">over WinRM</text>
+
+    <rect x="297" y="750" width="245" height="118" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+    <text x="311" y="774" font-size="14" fill="#1D4ED8" class="h">2 · Assess</text>
+    <text x="311" y="796" class="m">Azure readiness, VM size</text>
+    <text x="311" y="813" class="m">and monthly cost estimate</text>
+
+    <rect x="554" y="750" width="245" height="118" rx="8" fill="#F0FDF4" stroke="#16A34A"/>
+    <text x="568" y="774" font-size="14" fill="#15803D" class="h">3 · Replicate</text>
+    <text x="568" y="796" class="m">Agent → AWS appliance →</text>
+    <text x="568" y="813" class="m">stmigratejaden</text>
+    <text x="568" y="830" class="m">Status: Protected</text>
+    <text x="568" y="852" font-size="11" fill="#B45309">Health warning 323500 traced</text>
+
+    <rect x="811" y="750" width="245" height="118" rx="8" fill="#FFF7ED" stroke="#EA580C"/>
+    <text x="825" y="774" font-size="14" fill="#C2410C" class="h">4 · Test migration</text>
+    <text x="825" y="796" class="m">Test VM booted in Azure</text>
+    <text x="825" y="813" class="m">Hostname matched</text>
+    <text x="825" y="830" class="m">Cleaned up afterward</text>
+
+    <rect x="1068" y="750" width="245" height="118" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+    <text x="1082" y="774" font-size="14" fill="#6D28D9" class="h">5 · Cut over</text>
+    <text x="1082" y="796" class="m">"Failover completed"</text>
+    <text x="1082" y="813" class="m">NSG + public IP attached</text>
+    <text x="1082" y="830" class="m">RDP: hostname + OS ✓</text>
+
+    <rect x="1325" y="750" width="235" height="118" rx="8" fill="#F8FAFC" stroke="#64748B"/>
+    <text x="1339" y="774" font-size="14" fill="#334155" class="h">6 · Tear down</text>
+    <text x="1339" y="796" class="m">AWS: 14 resources destroyed</text>
+    <text x="1339" y="813" class="m">Azure: both migrate</text>
+    <text x="1339" y="830" class="m">groups deleted</text>
+    <text x="1339" y="852" font-size="11" class="m">Verified, not assumed</text>
+  </g>
+  <g stroke="#94A3B8" stroke-width="2" marker-end="url(#aGray)">
+    <line x1="286" y1="809" x2="295" y2="809"/>
+    <line x1="543" y1="809" x2="552" y2="809"/>
+    <line x1="800" y1="809" x2="809" y2="809"/>
+    <line x1="1057" y1="809" x2="1066" y2="809"/>
+    <line x1="1314" y1="809" x2="1323" y2="809"/>
+  </g>
+
+  <!-- ================= Bottom: legend + lessons ================= -->
+  <rect x="40" y="890" width="380" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="54" y="913" font-size="13" class="t h">Legend</text>
+  <line x1="56" y1="935" x2="96" y2="935" stroke="#2563EB" stroke-width="3" marker-end="url(#aBlue)"/>
+  <text x="106" y="939" font-size="12" class="m">Discovery and assessment</text>
+  <line x1="56" y1="960" x2="96" y2="960" stroke="#16A34A" stroke-width="3" marker-end="url(#aGreen)"/>
+  <text x="106" y="964" font-size="12" class="m">Disk replication path</text>
+  <line x1="56" y1="985" x2="96" y2="985" stroke="#7C3AED" stroke-width="3" marker-end="url(#aPurple)"/>
+  <text x="106" y="989" font-size="12" class="m">Test migration, then cutover</text>
+  <rect x="290" y="1022" width="0" height="0"/>
+
+  <rect x="435" y="890" width="370" height="150" rx="8" fill="#F0FDF4" stroke="#16A34A"/>
+  <text x="449" y="913" font-size="13" fill="#15803D" class="h">Appliance placement</text>
+  <text x="449" y="936" font-size="12" class="m">The replication appliance ran inside the AWS</text>
+  <text x="449" y="954" font-size="12" class="m">subnet, next to the source. The agent sends</text>
+  <text x="449" y="972" font-size="12" class="m">changes to it privately, and it uploads to</text>
+  <text x="449" y="990" font-size="12" class="m">Azure over HTTPS 443. The Azure-side appliance</text>
+  <text x="449" y="1008" font-size="12" class="m">VM was provisioned but not used.</text>
+
+  <rect x="820" y="890" width="360" height="150" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+  <text x="834" y="913" font-size="13" fill="#6D28D9" class="h">Fixed during verification</text>
+  <text x="834" y="936" font-size="12" class="m">Migrated VM came with no public IP and no NSG.</text>
+  <text x="834" y="954" font-size="12" class="m">Attached both with the Azure CLI. The standard</text>
+  <text x="834" y="972" font-size="12" class="m">command assumes "ipconfig1"; Azure Migrate</text>
+  <text x="834" y="990" font-size="12" class="m">names it &lt;nic-name&gt;-ipConfig.</text>
+
+  <rect x="1195" y="890" width="365" height="150" rx="8" fill="#F8FAFC" stroke="#64748B"/>
+  <text x="1209" y="913" font-size="13" fill="#334155" class="h">Teardown order that worked</text>
+  <text x="1209" y="936" font-size="12" class="m">1. Stop replication</text>
+  <text x="1209" y="954" font-size="12" class="m">2. Terminate manual AWS appliance + its SG</text>
+  <text x="1209" y="972" font-size="12" class="m">3. terraform destroy (aws-side)</text>
+  <text x="1209" y="990" font-size="12" class="m">4. az group delete rg-migrate-target-jaden</text>
+  <text x="1209" y="1008" font-size="12" class="m">5. terraform destroy (azure-side)</text>
+  <text x="1209" y="1026" font-size="12" class="m">6. Remove Migrate lock, delete source group</text>
+</svg>
