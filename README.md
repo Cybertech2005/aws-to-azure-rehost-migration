@@ -57,6 +57,17 @@ More: [02 subscription active](screenshots/02-subscription-active.png) · [03 bo
 
 On the Azure side the first `terraform destroy` removed 17 of 18 resources, then failed on the source resource group because Azure Migrate's own resources (key vault, vault, sites, storage) were still inside. After removing the Migrate delete lock and running `az group delete`, `az group list` showed no `rg-migrate-*` groups, and a final `terraform destroy` reported nothing left.
 
+
+## Where the real error was hidden
+
+Three times the screen gave a generic message and the real cause was somewhere else.
+
+| Problem | What the screen said | Where the real cause was |
+|---|---|---|
+| Appliance sign-in | "You don't have access to this", even with an Owner account | Entra ID > Monitoring & health > Sign-in logs, Failure row (Microsoft Azure PowerShell, device code flow): error 530035, "Access has been blocked by security defaults" |
+| Appliance registration | "Internal server error" | The appliance log: a stray "." after the project key |
+| Replication (322008) | "Failed to complete the operation" | Resource group > Deployments > Operation details: the source's Windows Firewall was blocking File and Printer Sharing and WMI |
+
 ## Troubleshooting log (issue, cause, fix)
 
 | # | Issue | Cause | Fix |
@@ -89,7 +100,7 @@ On the Azure side the first `terraform destroy` removed 17 of 18 resources, then
 
 **Appliance registration**
 - A stray character after the project key made the connectivity check fail with a misleading "internal server error". Only the appliance log showed the real cause.
-- Sign-in was blocked by Entra Security defaults (error 530035). I turned them off for the lab.
+-Entra Security defaults blocked the sign-in (error 530035). The appliance only showed a generic "You don't have access to this" error, so I checked the Entra sign-in logs to find the real cause and temporarily turned off Security defaults for the lab.
 - I created a lab-only user with Owner on the subscription. That is far broader than needed.
 
 **Discovery and assessment**
